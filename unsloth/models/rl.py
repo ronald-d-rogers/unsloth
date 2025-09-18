@@ -779,6 +779,9 @@ def _patch_trl_rl_trainers(trainer_file = "grpo_trainer"):
         overwrite = True,
     )
 
+    if not eval(f"hasattr(created_module, 'Unsloth{RLTrainer_name}')"):
+        return
+
     # Patch Trainer
     exec(f"trl.{RLTrainer_name} = created_module.Unsloth{RLTrainer_name}", locals(), globals())
     exec(f"trl.trainer.{RLTrainer_name} = created_module.Unsloth{RLTrainer_name}", locals(), globals())
